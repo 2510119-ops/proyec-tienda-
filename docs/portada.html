@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portada del Proyecto - KDLS Store</title>
+<style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        width: 210mm;
+        height: 297mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+        color: #fff;
+    }
+    .sheet {
+        width: 100%;
+        height: 100%;
+        padding: 60px 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .top {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border: 1px solid rgba(255,255,255,0.4);
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #93c5fd;
+    }
+    .title {
+        margin-top: 40px;
+        text-align: center;
+    }
+    .title h1 {
+        font-size: 42px;
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .title p {
+        margin-top: 14px;
+        font-size: 16px;
+        color: #cbd5e1;
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .logo-box {
+        margin: 40px auto 0;
+        width: 120px;
+        height: 120px;
+        border-radius: 28px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+    .stack {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+    .chip {
+        font-size: 12px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #e2e8f0;
+    }
+    .team {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 20px;
+        padding: 28px 32px;
+    }
+    .team h2 {
+        margin: 0 0 18px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: #93c5fd;
+    }
+    .team ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .team li {
+        font-size: 17px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2EE59D;
+        flex-shrink: 0;
+    }
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 24px;
+    }
+</style>
+</head>
+<body>
+    <div class="sheet">
+        <div class="top">
+            <span class="badge">Proyecto Académico &middot; Desarrollo Web</span>
+            <div class="title">
+                <h1>KDLS Store</h1>
+                <p>Núcleo funcional de una aplicación de comercio electrónico para la venta de celulares, construida bajo el patrón MVC con Laravel.</p>
+            </div>
+            <div class="logo-box">KD</div>
+            <div class="stack">
+                <span class="chip">Laravel 12</span>
+                <span class="chip">PHP 8.2</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">Tailwind CSS</span>
+                <span class="chip">Laravel Breeze</span>
+                <span class="chip">Socialite (Google OAuth)</span>
+            </div>
+        </div>
+
+        <div class="team">
+            <h2>Integrantes del equipo</h2>
+            <ul>
+                <li><span class="dot"></span>Lozada Saldivar Kevin Daniel</li>
+                <li><span class="dot"></span>Joshua David López Camarillo</li>
+                <li><span class="dot"></span>Sri Bimala Prasadam Das Uribe González</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <span>Tienda KDLS &mdash; Comercio electrónico de celulares</span>
+            <span>2026</span>
+        </div>
+    </div>
+</body>
+</html>
