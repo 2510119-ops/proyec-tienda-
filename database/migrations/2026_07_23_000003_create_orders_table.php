@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->json('product_ids');
             $table->decimal('total_amount', 10, 2);
-            $table->string('currency')->default('USD');
+            $table->string('currency')->default('MXN');
             $table->string('status')->default('pending');
             $table->timestamps();
         });

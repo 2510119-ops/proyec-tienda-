@@ -3,15 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\CartItem;
-use App\Models\Product;
-use App\Services\CurrencyConverter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 
 class CartController extends Controller
 {
-    public function index(CurrencyConverter $converter)
+    public function index()
     {
         $items = CartItem::with('product')
             ->where(function ($query) {
@@ -20,10 +17,11 @@ class CartController extends Controller
             })
             ->get();
 
+        // Los precios se capturan en la moneda de la tienda (MXN), por lo que
+        // el subtotal no requiere conversión.
         $subtotal = $items->sum(fn ($item) => $item->product?->price * $item->quantity);
-        $eur = $converter->convert($subtotal, 'USD', 'EUR');
 
-        return view('cart.index', compact('items', 'subtotal', 'eur'));
+        return view('cart.index', compact('items', 'subtotal'));
     }
 
     public function add(Request $request)

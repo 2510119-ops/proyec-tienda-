@@ -1,42 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear producto</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.13/dist/tailwind.min.css" rel="stylesheet">
-</head>
-<body class="bg-gray-100 p-10">
-    <div class="max-w-3xl mx-auto bg-white p-8 rounded shadow">
-        <h1 class="text-2xl font-semibold mb-6">Agregar celular al catálogo</h1>
-        <form action="{{ route('admin.products.store') }}" method="POST" class="space-y-4">
+<x-app-layout>
+
+    <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+
+        <div class="mb-8">
+            <a href="{{ route('admin.products') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-cielo-600 dark:text-slate-400 dark:hover:text-cielo-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5m6 6-6-6 6-6"></path>
+                </svg>
+                Volver al catálogo
+            </a>
+            <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                Agregar celular al catálogo
+            </h1>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                Los productos se publican de inmediato en la tienda.
+            </p>
+        </div>
+
+        <form action="{{ route('admin.products.store') }}" method="POST"
+              class="space-y-5 rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-tinta-700 dark:bg-tinta-900 sm:p-8">
             @csrf
-            <div>
-                <label class="block mb-1">Nombre</label>
-                <input name="name" class="w-full border p-2 rounded" required>
+
+            @include('products.partials.campos', ['product' => null])
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row-reverse">
+                <button type="submit"
+                        class="flex w-full items-center justify-center gap-2 rounded-full bg-menta-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-menta-800 focus:outline-none focus:ring-2 focus:ring-menta-500 focus:ring-offset-2 dark:bg-menta-500 dark:text-menta-950 dark:hover:bg-menta-400 dark:focus:ring-offset-tinta-900 sm:w-auto sm:px-8">
+                    Guardar producto
+                </button>
+                <a href="{{ route('admin.products') }}"
+                   class="flex w-full items-center justify-center rounded-full border border-slate-200 px-4 py-3.5 text-sm font-bold text-slate-600 transition hover:bg-crema dark:border-tinta-600 dark:text-slate-300 dark:hover:bg-tinta-800 sm:w-auto sm:px-8">
+                    Cancelar
+                </a>
             </div>
-            <div>
-                <label class="block mb-1">Marca</label>
-                <input name="brand" class="w-full border p-2 rounded" required>
-            </div>
-            <div>
-                <label class="block mb-1">Precio</label>
-                <input type="number" step="0.01" name="price" class="w-full border p-2 rounded" required>
-            </div>
-            <div>
-                <label class="block mb-1">Stock</label>
-                <input type="number" name="stock" class="w-full border p-2 rounded" required>
-            </div>
-            <div>
-                <label class="block mb-1">Descripción</label>
-                <textarea name="description" class="w-full border p-2 rounded"></textarea>
-            </div>
-            <div>
-                <label class="block mb-1">URL de imagen</label>
-                <input name="image_url" class="w-full border p-2 rounded">
-            </div>
-            <button class="bg-slate-900 text-white px-4 py-2 rounded">Guardar</button>
         </form>
-    </div>
-</body>
-</html>
+    </section>
+
+</x-app-layout>

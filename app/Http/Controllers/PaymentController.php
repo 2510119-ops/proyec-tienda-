@@ -3,28 +3,36 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Services\CurrencyConverter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class PaymentController extends Controller
 {
-    public function checkout(CurrencyConverter $converter)
+    public function checkout()
     {
         $items = \App\Models\CartItem::with('product')->where('user_id', Auth::id())->get();
-        $subtotal = $items->sum(fn ($item) => $item->product?->price * $item->quantity);
-        $eur = $converter->convert($subtotal, 'USD', 'EUR');
 
-        return view('checkout.index', compact('items', 'subtotal', 'eur'));
+        // Catálogo capturado en la moneda de la tienda (MXN): sin conversión.
+        $subtotal = $items->sum(fn ($item) => $item->product?->price * $item->quantity);
+
+        return view('checkout.index', compact('items', 'subtotal'));
     }
 
     public function process(Request $request)
     {
         $request->validate([
-            'payment_method' => 'required|string',
+            'payment_method' => 'required|string|in:transferencia,paypal',
+            'nombre_titular' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
         ]);
 
         $items = \App\Models\CartItem::with('product')->where('user_id', Auth::id())->get();
+
+        // Evita generar pedidos vacíos por $0 si el carrito se vació en otra pestaña.
+        if ($items->isEmpty()) {
+            return redirect('/cart')->with('status', 'Tu carrito está vacío, agrega un celular antes de pagar.');
+        }
+
         $productIds = $items->pluck('product_id')->toArray();
         $total = $items->sum(fn ($item) => $item->product?->price * $item->quantity);
 
@@ -32,7 +40,7 @@ class PaymentController extends Controller
             'user_id' => Auth::id(),
             'product_ids' => $productIds,
             'total_amount' => $total,
-            'currency' => 'USD',
+            'currency' => config('tienda.moneda', 'MXN'),
             'status' => 'paid',
         ]);
 
