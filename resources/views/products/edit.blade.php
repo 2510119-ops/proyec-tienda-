@@ -17,7 +17,7 @@
             </p>
         </div>
 
-        <form action="{{ route('admin.products.update', $product) }}" method="POST"
+        <form action="{{ route('admin.products.update', $product) }}" method="POST" enctype="multipart/form-data"
               class="space-y-5 rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-tinta-700 dark:bg-tinta-900 sm:p-8">
             @csrf
             @method('PUT')

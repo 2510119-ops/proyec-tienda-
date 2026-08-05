@@ -13,14 +13,23 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'admin@kdls.com'],
+        // Único administrador de la tienda. Cualquier otra cuenta (registro
+        // normal o Google) se crea/mantiene como usuario estándar.
+        $admin = User::updateOrCreate(
+            ['email' => '2510119@upt.edu.mx'],
             [
-                'name' => 'Admin KDLS',
-                'password' => bcrypt('password'),
+                'name' => 'Kevin Daniel Lozada Saldivar',
+                'password' => bcrypt('Kdls#2026Admin!'),
                 'is_admin' => true,
+                'email_verified_at' => now(),
             ]
         );
+
+        // Degradar a usuario estándar cualquier otra cuenta que tuviera
+        // is_admin en true (p. ej. el admin demo anterior).
+        User::where('email', '!=', $admin->email)
+            ->where('is_admin', true)
+            ->update(['is_admin' => false]);
 
         User::firstOrCreate(
             ['email' => 'cliente@kdls.com'],

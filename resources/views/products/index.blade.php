@@ -154,11 +154,49 @@
             </div>
             <p class="text-sm text-slate-500 dark:text-slate-400">
                 {{ $products->count() }} {{ $products->count() === 1 ? 'modelo encontrado' : 'modelos encontrados' }}
-                @if ($busqueda !== '')
-                    · <a href="{{ route('home') }}" class="font-semibold text-cielo-600 hover:underline dark:text-cielo-300">Limpiar búsqueda</a>
+                @if ($busqueda !== '' || $marca !== '' || $precioMin || $precioMax)
+                    · <a href="{{ route('home') }}" class="font-semibold text-cielo-600 hover:underline dark:text-cielo-300">Limpiar filtros</a>
                 @endif
             </p>
         </div>
+
+        {{-- Filtros dinámicos --}}
+        <form method="GET" action="{{ route('home') }}#catalogo"
+              class="mb-8 grid grid-cols-1 gap-3 rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-sm dark:border-tinta-700 dark:bg-tinta-900 sm:grid-cols-4">
+            @if ($busqueda !== '')
+                <input type="hidden" name="q" value="{{ $busqueda }}">
+            @endif
+
+            <div>
+                <label for="marca" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Marca</label>
+                <select id="marca" name="marca" onchange="this.form.submit()"
+                        class="w-full rounded-xl border-slate-200 bg-white text-sm text-slate-900 focus:border-cielo-500 focus:ring-cielo-500 dark:border-tinta-700 dark:bg-tinta-800 dark:text-white">
+                    <option value="">Todas las marcas</option>
+                    @foreach ($marcas as $m)
+                        <option value="{{ $m }}" @selected($marca === $m)>{{ $m }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="precio_min" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Precio mínimo</label>
+                <input id="precio_min" name="precio_min" type="number" min="0" step="1" value="{{ $precioMin }}" placeholder="0"
+                       class="w-full rounded-xl border-slate-200 bg-white text-sm text-slate-900 focus:border-cielo-500 focus:ring-cielo-500 dark:border-tinta-700 dark:bg-tinta-800 dark:text-white">
+            </div>
+
+            <div>
+                <label for="precio_max" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Precio máximo</label>
+                <input id="precio_max" name="precio_max" type="number" min="0" step="1" value="{{ $precioMax }}" placeholder="Sin límite"
+                       class="w-full rounded-xl border-slate-200 bg-white text-sm text-slate-900 focus:border-cielo-500 focus:ring-cielo-500 dark:border-tinta-700 dark:bg-tinta-800 dark:text-white">
+            </div>
+
+            <div class="flex items-end">
+                <button type="submit"
+                        class="w-full rounded-full bg-cielo-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-cielo-700 dark:bg-cielo-500 dark:hover:bg-cielo-400">
+                    Filtrar
+                </button>
+            </div>
+        </form>
 
         @if ($products->isNotEmpty())
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -206,20 +244,35 @@
                                 <span class="text-xs text-slate-400 dark:text-slate-500">{{ $product->stock }} en stock</span>
                             </div>
 
-                            {{-- Agregar al carrito --}}
-                            <form action="{{ route('cart.add') }}" method="POST" class="mt-4">
-                                @csrf
-                                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                <input type="hidden" name="quantity" value="1">
-                                <button type="submit" @disabled($product->stock <= 0)
-                                        class="flex w-full items-center justify-center gap-2 rounded-full bg-menta-300 px-4 py-3 text-sm font-bold text-menta-950 transition hover:bg-menta-400 focus:outline-none focus:ring-2 focus:ring-menta-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 dark:bg-menta-400 dark:hover:bg-menta-300 dark:focus:ring-offset-tinta-900 dark:disabled:bg-tinta-700 dark:disabled:text-slate-500">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle>
-                                        <path d="M2 3h2.2l2.3 12.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.55L21 8H5.3"></path>
-                                    </svg>
-                                    {{ $product->stock > 0 ? 'Agregar al carrito' : 'Sin existencias' }}
-                                </button>
-                            </form>
+                            {{-- Agregar al carrito / favoritos --}}
+                            <div class="mt-4 flex gap-2">
+                                <form action="{{ route('cart.add') }}" method="POST" class="flex-1">
+                                    @csrf
+                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" @disabled($product->stock <= 0)
+                                            class="flex w-full items-center justify-center gap-2 rounded-full bg-menta-300 px-4 py-3 text-sm font-bold text-menta-950 transition hover:bg-menta-400 focus:outline-none focus:ring-2 focus:ring-menta-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 dark:bg-menta-400 dark:hover:bg-menta-300 dark:focus:ring-offset-tinta-900 dark:disabled:bg-tinta-700 dark:disabled:text-slate-500">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle>
+                                            <path d="M2 3h2.2l2.3 12.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.55L21 8H5.3"></path>
+                                        </svg>
+                                        {{ $product->stock > 0 ? 'Agregar al carrito' : 'Sin existencias' }}
+                                    </button>
+                                </form>
+                                @auth
+                                    @php $enFavoritos = $favoritos->contains($product->id); @endphp
+                                    <form action="{{ route('wishlist.toggle') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                        <button type="submit" aria-label="{{ $enFavoritos ? 'Quitar de favoritos' : 'Agregar a favoritos' }}"
+                                                class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 transition hover:border-rose-300 hover:bg-rose-50 dark:border-tinta-600 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 {{ $enFavoritos ? 'text-rose-500' : 'text-slate-400' }}">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="{{ $enFavoritos ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 21s-6.7-4.35-9.3-8.1C.9 10.3 1.4 6.9 4.2 5.3c2.4-1.4 5.1-.6 6.6 1.2l1.2 1.5 1.2-1.5c1.5-1.8 4.2-2.6 6.6-1.2 2.8 1.6 3.3 5 1.5 7.6C18.7 16.65 12 21 12 21Z"></path>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                @endauth
+                            </div>
                         </div>
                     </article>
                 @endforeach
